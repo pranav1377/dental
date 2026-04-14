@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 const Services      = dynamic(() => import("@/components/Services"));
 const DoctorProfile = dynamic(() => import("@/components/DoctorProfile"));
 const PatientInfo   = dynamic(() => import("@/components/PatientInfo"));
+const DentalTips    = dynamic(() => import("@/components/DentalTips"));
 const Testimonials  = dynamic(() => import("@/components/Testimonials"));
 const Appointment   = dynamic(() => import("@/components/Appointment"));
 const Contact       = dynamic(() => import("@/components/Contact"));
@@ -21,6 +22,7 @@ export default function Home() {
         <Services />
         <DoctorProfile />
         <PatientInfo />
+        <DentalTips />
         <Testimonials />
         <Appointment />
         <Contact />

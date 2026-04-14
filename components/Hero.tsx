@@ -45,7 +45,7 @@ export default function Hero() {
       >
         <Image
           src="/clinic-hero.webp"
-          alt=""
+          alt="Care N Cure Multi-Speciality Dental Clinic treatment room in Puzhal, Chennai"
           fill
           priority
           quality={85}

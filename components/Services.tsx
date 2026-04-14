@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Wind,
 } from "lucide-react";
+import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const services = [
@@ -23,6 +24,8 @@ const services = [
     titleTa: "பல் சுத்தப்படுத்தல்",
     description:
       "Professional cleaning that removes plaque, tartar, and stains for healthy gums and fresh breath. Recommended every 6 months.",
+    fullDescription:
+      "Teeth cleaning (dental prophylaxis) at our Puzhal clinic involves ultrasonic scaling and hand scaling to remove hardened plaque and tartar that regular brushing can't reach. Our dentist in Chennai also performs polishing to remove surface stains, leaving your teeth visibly brighter. Regular professional cleaning every 6 months is the single most effective way to prevent gum disease, cavities, and tooth loss — keeping your smile healthy for life.",
     descTa:
       "ஆரோக்கியமான ஒடுக்குகள் மற்றும் ஒளிரும் மூச்சுக்காக தொழில்முறை சுத்தப்படுத்தல்.",
     benefits: ["Removes plaque & tartar", "Fresh breath", "Prevents gum disease"],
@@ -39,6 +42,8 @@ const services = [
     titleTa: "வேர் கால் சிகிச்சை",
     description:
       "Pain-free root canal procedures using advanced techniques. Save your natural tooth and eliminate infection fast.",
+    fullDescription:
+      "Root canal treatment (RCT) in Chennai no longer has to be feared. At Care N Cure, Puzhal, we use modern rotary endodontic systems and advanced local anaesthesia to make the procedure virtually painless. RCT becomes necessary when the pulp inside a tooth is infected or inflamed due to deep decay or injury. The treatment involves removing the infected pulp, cleaning the root canals, and sealing them — saving your natural tooth and relieving pain permanently.",
     descTa:
       "நவீன தொழில்நுட்பம் பயன்படுத்தி வலியற்ற வேர் கால் சிகிச்சை.",
     benefits: ["Painless procedure", "Saves natural tooth", "Advanced techniques"],
@@ -55,6 +60,8 @@ const services = [
     titleTa: "பல் இம்ப்ளான்ட்",
     description:
       "Permanent solution for missing teeth. Implants look, feel, and function exactly like your natural tooth.",
+    fullDescription:
+      "Dental implants are the gold standard for replacing missing teeth in Chennai. A titanium post is surgically placed into the jawbone, acting as an artificial root. Once it fuses with the bone (osseointegration), a custom crown is attached — giving you a tooth that looks, feels, and functions like a natural tooth. Unlike dentures or bridges, implants are permanent and do not require adjacent teeth to be altered. At Care N Cure, Puzhal, we offer single-tooth implants and full-arch solutions at affordable pricing.",
     descTa:
       "இழந்த பல்லுக்கு நிரந்தர தீர்வு. இயற்கை பல்லைப் போலவே தோற்றம் மற்றும் செயல்பாடு தரும்.",
     benefits: ["Permanent solution", "Natural look & feel", "Long-lasting results"],
@@ -71,6 +78,8 @@ const services = [
     titleTa: "பல் சீராக்கி",
     description:
       "Straighten your teeth with modern orthodontic solutions. We offer both traditional braces and clear aligner options.",
+    fullDescription:
+      "Crooked or misaligned teeth affect both your smile and oral health. At our dental clinic in Puzhal, Chennai, we offer traditional metal braces, ceramic braces, and clear aligners to suit every age group and lifestyle. Orthodontic treatment not only improves aesthetics but also makes teeth easier to clean, reducing the risk of cavities and gum disease. Treatment typically takes 12–18 months, and our orthodontist will create a personalised plan for your case.",
     descTa:
       "நவீன பல் சீராக்கி தீர்வுகள் மூலம் பல்லை சீராக்குங்கள்.",
     benefits: ["Traditional & clear options", "All age groups", "Improved confidence"],
@@ -87,6 +96,8 @@ const services = [
     titleTa: "பல் அழகியல்",
     description:
       "Enhance your smile with teeth whitening, veneers, and aesthetic dental treatments. Look and feel your confident best.",
+    fullDescription:
+      "Cosmetic dentistry at Care N Cure, Puzhal focuses on giving you the smile you've always wanted. Our cosmetic dental services in Chennai include professional teeth whitening (up to 8 shades lighter), dental veneers (thin porcelain shells that cover stained or chipped teeth), composite bonding, and smile makeovers. Whether you want to fix a single discoloured tooth or completely transform your smile, our cosmetic dentist will design a treatment plan tailored to your face and preferences.",
     descTa:
       "பல் வெண்மையாக்கல், வினியர்கள் மற்றும் அழகியல் சிகிச்சைகள் மூலம் புன்னகையை மேம்படுத்துங்கள்.",
     benefits: ["Teeth whitening", "Smile makeover", "Aesthetic veneers"],
@@ -99,6 +110,7 @@ const services = [
 export default function Services() {
   const { language } = useLanguage();
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   const scrollTo = (href: string) => {
     const el = document.querySelector(href);
@@ -117,11 +129,10 @@ export default function Services() {
         >
           <p className="section-label mb-3">Our Treatments</p>
           <h2 className="section-title mb-4">
-            Everything Your Smile Needs
+            Dental Treatments in Puzhal, Chennai
           </h2>
           <p className="section-sub">
-            Comprehensive dental care backed by the latest technology and a
-            gentle, patient-first approach.
+            Comprehensive dental care at our Puzhal clinic — backed by the latest technology and a gentle, patient-first approach.
           </p>
         </motion.div>
 
@@ -159,9 +170,25 @@ export default function Services() {
                   </div>
                 </div>
 
-                <p className="text-neutral-500 text-sm leading-[1.65] mb-4">
+                <p className="text-neutral-500 text-sm leading-[1.65] mb-3">
                   {language === "ta" ? service.descTa : service.description}
                 </p>
+
+                {/* Expanded content */}
+                {expanded === i && language !== "ta" && (
+                  <p className="text-neutral-400 text-[13px] leading-relaxed mb-3 border-l-2 border-neutral-100 pl-3">
+                    {service.fullDescription}
+                  </p>
+                )}
+
+                {language !== "ta" && (
+                  <button
+                    onClick={() => setExpanded(expanded === i ? null : i)}
+                    className={`text-[12px] font-semibold mb-3 transition-colors ${service.accentColor} opacity-70 hover:opacity-100`}
+                  >
+                    {expanded === i ? "Show less ↑" : "Read more ↓"}
+                  </button>
+                )}
 
                 {/* Benefits */}
                 <ul className="space-y-2 mb-5">

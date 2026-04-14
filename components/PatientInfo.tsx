@@ -69,6 +69,18 @@ const faqs = [
     q: "Are dental X-rays safe?",
     a: "Yes. Digital X-rays use up to 80% less radiation than traditional film X-rays. We only take X-rays when clinically necessary.",
   },
+  {
+    q: "How much does dental treatment cost in Chennai?",
+    a: "Care N Cure Dental Centre offers affordable dental treatments in Puzhal, Chennai. Routine teeth cleaning and check-ups are budget-friendly. For advanced treatments like dental implants, root canal, or braces, call us at 080563 90607 for a free consultation and personalised quote.",
+  },
+  {
+    q: "Is root canal treatment painful?",
+    a: "Root canal treatment at our Puzhal dental clinic is virtually pain-free. We use modern rotary endodontics and advanced local anaesthesia. Most patients feel minimal discomfort and are surprised at how easy the procedure is.",
+  },
+  {
+    q: "Where is Care N Cure Dental Centre located?",
+    a: "We are located at 1st Floor, 31F, GNT Road, Anna Memorial Nagar, Puzhal, Chennai — Tamil Nadu 600066. Easily accessible from Puzhal, Redhills, Ambattur, and surrounding areas. Call 080563 90607 for directions.",
+  },
 ];
 
 export default function PatientInfo() {
@@ -176,9 +188,9 @@ export default function PatientInfo() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
         >
-          <h3 className="font-bold text-2xl text-neutral-900 mb-6 text-center">
-            Frequently Asked Questions
-          </h3>
+          <h2 className="font-bold text-2xl text-neutral-900 mb-6 text-center">
+            Frequently Asked Questions — Dental Clinic Puzhal, Chennai
+          </h2>
           <div className="max-w-3xl mx-auto space-y-3">
             {faqs.map((faq, i) => (
               <div

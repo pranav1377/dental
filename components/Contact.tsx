@@ -61,9 +61,9 @@ export default function Contact() {
           className="text-center max-w-2xl mx-auto mb-14"
         >
           <p className="section-label mb-3">Find Us</p>
-          <h2 className="section-title mb-4">Get in Touch</h2>
+          <h2 className="section-title mb-4">Visit Our Dental Clinic in Puzhal</h2>
           <p className="section-sub">
-            We&apos;re here for you. Visit us, call us, or send a message.
+            Find us easily at GNT Road, Puzhal, Chennai. Call us or book an appointment online.
           </p>
         </motion.div>
 

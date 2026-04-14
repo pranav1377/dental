@@ -52,7 +52,7 @@ export default function DoctorProfile() {
             <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.14)]">
               <Image
                 src="/clinic-doctor.webp"
-                alt="Dr. Basheera BDS — Care N Cure Dental Centre"
+                alt="Dr. Basheera BDS — Expert Dentist at Care N Cure Dental Clinic, Puzhal Chennai"
                 fill
                 className="object-cover"
                 style={{ objectPosition: "50% 62%" }}
@@ -71,7 +71,7 @@ export default function DoctorProfile() {
             <div>
               <p className="section-label mb-2">Meet Our Doctor</p>
               <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 leading-tight mb-2">
-                Dr. Basheera BDS
+                Dr. Basheera BDS — Dentist in Puzhal, Chennai
               </h2>
               <p className="text-primary-600 font-semibold text-base">
                 Multi-Speciality Dental Surgeon · Care N Cure Dental Centre
